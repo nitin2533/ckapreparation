@@ -1,0 +1,36 @@
+Step-by-Step Minikube Setup on Ubuntu
+1. 🧼 Update your system
+        sudo apt update && sudo apt upgrade -y
+
+
+2. 📦 Install dependencies
+sudo apt install -y curl wget apt-transport-https
+
+
+3. 🐳 Install Docker (recommended driver)
+If Docker isn’t installed:
+sudo apt install -y docker.io
+sudo systemctl enable docker
+sudo systemctl start docker
+
+
+4. 📥 Download Minikube binary
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+
+
+5. 🚀 Install Minikube
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
+
+
+6. 🔍 Verify installation
+minikube version
+
+
+7. 📦 Install kubectl (Kubernetes CLI)
+curl -LO "https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x kubectl
+sudo mv kubectl /usr/local/bin/
+
+
+8. 🟢 Start Minikube
+minikube start --driver=docker
